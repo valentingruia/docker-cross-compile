@@ -13,12 +13,12 @@ Create the container
 `./build_image.sh [WORK_DIR] [TARGET]`
 
 [WORK_DIR] is optional:
- - path to the working dir
+- path to the working dir
 [TARGET] desired platform, is optional:
- - mcs51 - for SDCC-4.5.00 compiler for STM8, MCS-51, DS390, HC08, S08, Z80, Z180, R800, Rabbit, SM83, eZ80 in Z80 mode
- - cortex - ARM cortex targets - DEFAULT value
- - empty - the toolchain is not installed at docker build time
- - aarch64 - to add support
+- mcs51 - for SDCC-4.5.00 compiler for STM8, MCS-51, DS390, HC08, S08, Z80, Z180, R800, Rabbit, SM83, eZ80 in Z80 mode
+- cortex - ARM cortex targets - DEFAULT value
+- empty - the toolchain is not installed at docker build time
+- aarch64 - to add support
 
 ## The container is build and run in detach mode. To open a console into the container:
 
@@ -36,26 +36,30 @@ Host cortex
     UserKnownHostsFile /dev/null
 ```
 ### Connect to the Docker image:
-On the target allow ssh connections with empty password. In file `/etc/ssh/sshd_config` set `PermitEmptyPasswords yes`.
-Connect with the command:
+> [!NOTE]
+> The SSH server with empty password is configured inside `Dockerfile`.
+> On the target allow ssh connections with empty password. In file `/etc/ssh/sshd_config` set `PermitEmptyPasswords yes`.
 
+Connect with the command:
 `ssh cortex`<br>
 OR<br>
 `ssh -v -p 2222 valentin@localhost`
 
-Before connecting over ssh to a new container clear old key from known_hosts:<br>
-`ssh-keygen -f '/home/valentin/.ssh/known_hosts' -R '[localhost]:2222'`
+> [!NOTE]
+> The old ssh connection is implemented inside `build_img.sh`.
+> Before connecting over ssh to a new container clear old key from known_hosts:
+> `ssh-keygen -f '/home/valentin/.ssh/known_hosts' -R '[localhost]:2222'`
 
 ### To configure the vscode connetion to the running container
 The [config file is described here](vscode_cfg.md).
 
 # Usefull commands
 
-Some frequent commands are saved in *docker_utils.sh*
+Frequent used commands are saved in _docker_utils.sh_
 ``` bash
 source docker_utils.sh
 
-# function used to erase the *container* with name dev-cortex-MacroKbd and the coresponding *image*
+# function used to erase the _container_ with name dev-cortex-MacroKbd and the coresponding _image_
 clean_container dev-cortex-MacroKbd
 ```
 
@@ -69,3 +73,6 @@ clean_container dev-cortex-MacroKbd
 |`docker rm dev-arch64-111617`|Remove container|
 |`sudo docker images`|List docker images in your local repository|
 |`docker rmi <IMAGE ID>`|Remove docker image|
+
+# Symilar projects:
+- vscode using .devcontainer plugin: [nordicplayground/nrfconnect-sdk](https://github.com/NordicPlayground/nrf-docker)
