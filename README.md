@@ -37,8 +37,8 @@ Host cortex
 ```
 ### Connect to the Docker image:
 > [!NOTE]
-> The SSH server with empty password is configured inside `Dockerfile`.
-> On the target allow ssh connections with empty password. In file `/etc/ssh/sshd_config` set `PermitEmptyPasswords yes`.
+> Configure the SSH server for empty password from `Dockerfile`.
+> The target allow ssh connections with empty password if in the file `/etc/ssh/sshd_config` set `PermitEmptyPasswords yes`.
 
 Connect with the command:
 `ssh cortex`<br>
@@ -46,8 +46,8 @@ OR<br>
 `ssh -v -p 2222 valentin@localhost`
 
 > [!NOTE]
-> The old ssh connection is implemented inside `build_img.sh`.
-> Before connecting over ssh to a new container clear old key from known_hosts:
+> The old ssh connection is removed from `build_img.sh` file.
+> Before connecting over ssh to the new container the old key is removed from known_hosts:
 > `ssh-keygen -f '/home/valentin/.ssh/known_hosts' -R '[localhost]:2222'`
 
 ### To configure the vscode connetion to the running container
@@ -68,11 +68,13 @@ clean_container dev-cortex-MacroKbd
 |:----------|:----------------------|
 |`docker logs dev-arch64-111617`|Print logs from container|
 |`docker inspect dev-arch64-111617`|Provides detailed information on image|
+|`docker ps -a && docker images`|Quick view of images and containers|
+|`docker images`|List docker images in your local repository|
+|`docker rmi <IMAGE ID>`|Remove docker image|
 |`docker ps -a`|List all docker containers|
 |`docker stop dev-arch64-111617`|Stop the container|
 |`docker rm dev-arch64-111617`|Remove container|
-|`sudo docker images`|List docker images in your local repository|
-|`docker rmi <IMAGE ID>`|Remove docker image|
+
 
 # Symilar projects:
 - vscode using .devcontainer plugin: [nordicplayground/nrfconnect-sdk](https://github.com/NordicPlayground/nrf-docker)

@@ -42,7 +42,10 @@ RUN apt-get install -y --no-install-recommends \
 RUN apt-get install -y locales && \
     locale-gen en_US.UTF-8 && \
     update-locale LANG=en_US.UTF-8
+
+# Overwrite dash
 RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+
 ENV DEBIAN_FRONTEND=noninteractiv\
     LANG=en_US.UTF-8 \
     LANGUAGE=en_US:en \
@@ -90,8 +93,6 @@ RUN rm -rf /val/log/faillog
 
 USER ${build_usr}
 WORKDIR /home/${build_usr}
-# restore users .ssh
-# COPY user_files/.ssh ./.ssh
 # restore users .gitconfig
 COPY user_files/.gitconfig .
 # copy platform specific tooling
@@ -102,7 +103,6 @@ RUN echo export LC_ALL=en_US.UTF-8 LANGUAGE=en_US.UTF-8 LANG=en_US.UTF-8 >> ./.b
 # switch back to root
 USER root
 # change users .ssh, .gitconfig
-#RUN chown $build_usr:$build_grp -R ./.ssh
 RUN chown $build_usr:$build_grp ./.gitconfig
 
 # install platform specific tools
@@ -139,8 +139,6 @@ RUN apt-get install -y \
 # Copy needed files to image
 COPY entrypoint.sh /usr/local/bin
 
-# Overwrite dash
-RUN rm /bin/sh && ln -s /bin/bash /bin/sh
 
 # Entrypoint
 EXPOSE 22
